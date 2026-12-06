@@ -1,1 +1,41 @@
+<style>
+  .heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff4f81;
+    font-size: 24px;
+    animation: floatUp 5s linear forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
 
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) rotate(0deg) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-110vh) rotate(360deg) scale(1.8);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+
+  setInterval(createHeart, 300);
+</script>
